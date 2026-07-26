@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>my todo list
+        </title>
+        </head>
+        <body>
+            <h1>My Todo List</h1>
+            <input type="text" id="myInput" placeholder="Add new todo...">
+            <button onclick="newElement()">Add</button>
+            <ul id="myTaskList">
+                <li>Hit the gym</li>
+                <li>Pay bills</li>
+                <li>Meet George</li>
+                <li>Buy eggs</li>
+                <li>Read a book</li>
+                <li>Organize office</li>
+            </ul>
+            <script>
+                function newElement() {
+                    var li = document.createElement("li");
+                    var inputValue = document.getElementById("myInput").value;
+                    var t = document.createTextNode(inputValue);
+                    li.appendChild(t);
+                    if (inputValue === '') {
+                        alert("You must write something!");
+                    } else {
+                        document.getElementById("myTaskList").appendChild(li);
+                    }
+                    document.getElementById("myInput").value = "";
+                }
+            </script>
+        </body>
+</html>
